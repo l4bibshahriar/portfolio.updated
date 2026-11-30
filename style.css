@@ -1,35 +1,130 @@
-@import "tailwindcss";
 
-body {
-    background-color: #0a0a0a;
-    color: #fafafa;
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
+    /* Base Dark Theme & Selection Styling */
+    :root {
+      color-scheme: dark;
+    }
 
-.star-field {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    background-image: radial-gradient(white 1px, transparent 0);
-    background-size: 50px 50px;
-    opacity: 0.05;
-    z-index: 1;
-}
+    body {
+      background-color: #0a0a0a;
+      color: #fafafa;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-    background: #27272a;
-    border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
-}
+    ::selection {
+      background-color: rgba(239, 68, 68, 0.3);
+      color: #fafafa;
+    }
+
+    /* Animated Subtle Starfield Background */
+    .star-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.25) 50%, transparent 100%),
+        radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 32%, rgba(239, 68, 68, 0.35) 50%, transparent 100%),
+        radial-gradient(1px 1px at 64% 85%, rgba(255, 255, 255, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 78% 22%, rgba(255, 255, 255, 0.28) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 58%, rgba(249, 115, 22, 0.3) 50%, transparent 100%),
+        radial-gradient(1px 1px at 18% 88%, rgba(255, 255, 255, 0.18) 50%, transparent 100%),
+        radial-gradient(1px 1px at 54% 12%, rgba(255, 255, 255, 0.24) 50%, transparent 100%),
+        radial-gradient(1px 1px at 92% 14%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(1px 1px at 36% 52%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+      background-size: 550px 550px;
+      animation: starDrift 90s linear infinite;
+    }
+
+    @keyframes starDrift {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Warm Bottom Glow in Hero Section */
+    .hero-warm-glow {
+      background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(239, 68, 68, 0.15), transparent);
+    }
+
+    /* Glassmorphism Cards (1-to-1 Replica) */
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* Experience Timeline Line & Dot Glow */
+    .timeline-line {
+      background: linear-gradient(to bottom, rgba(239, 68, 68, 0.6), rgba(239, 68, 68, 0.1));
+    }
+
+    .timeline-dot {
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+    }
+
+    /* Hero Scroll Indicator Bounce */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .scroll-indicator {
+      animation: floatDown 2s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ef4444;
+    }
+  
+
+/* Contact form and popup additions */
+.contact-social { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.75rem 1rem; border-radius:.65rem; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); color:#d4d4d8; font-size:.875rem; transition:.2s; }
+.contact-social:hover { border-color:rgba(239,68,68,.35); background:rgba(255,255,255,.055); color:#fff; }
+.contact-social span:last-child { color:#a1a1aa; font-size:.75rem; }
+.contact-label { display:flex; flex-direction:column; gap:.4rem; color:#a1a1aa; font-size:.65rem; letter-spacing:.04em; text-transform:uppercase; }
+.contact-label input, .contact-label textarea { width:100%; border:1px solid rgba(255,255,255,.09); border-radius:.55rem; background:#111; color:#f4f4f5; padding:.7rem .8rem; font-size:.85rem; letter-spacing:normal; text-transform:none; outline:none; transition:border-color .2s; }
+.contact-label input:focus, .contact-label textarea:focus { border-color:rgba(239,68,68,.55); }
+.contact-submit { background:#ef4444; color:white; border-radius:.65rem; padding:.75rem 1.4rem; font-size:.875rem; font-weight:600; transition:.2s; }
+.contact-submit:hover { background:#dc2626; transform:translateY(-1px); }
+.contact-submit:disabled { opacity:.65; cursor:wait; transform:none; }
+.welcome-overlay { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(0,0,0,.82); backdrop-filter:blur(12px); }
+.welcome-overlay.hidden { display:none; }
+.welcome-card { position:relative; width:min(520px, 100%); padding:1rem; background:#111; border:1px solid rgba(239,68,68,.25); border-radius:1rem; box-shadow:0 25px 80px rgba(0,0,0,.6); }
+.welcome-close { position:absolute; top:.5rem; right:.5rem; z-index:2; width:2.2rem; height:2.2rem; border-radius:999px; background:rgba(0,0,0,.65); color:#eee; font-size:1.5rem; }
+.welcome-slides { position:relative; overflow:hidden; border-radius:.75rem; aspect-ratio:16/10; background:#090909; }
+.welcome-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .6s ease; }
+.welcome-image.active { opacity:1; }
+.welcome-cta { display:flex; align-items:center; justify-content:center; margin-top:1rem; min-height:3.5rem; width:100%; border-radius:.75rem; background:#ef4444; color:#fff; font-weight:700; text-align:center; transition:.2s; }
+.welcome-cta:hover { background:#dc2626; }
+@media (prefers-reduced-motion: reduce) { .welcome-image { transition:none; } }
