@@ -1,1213 +1,390 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Labib Shahriar — Developer, UI/UX Designer, Entrepreneur</title>
-  <meta name="description" content="Hello, I’m Labib Shahriar, a student and digital entrepreneur from Bangladesh with a passion for tech and innovation." />
-  <meta name="author" content="Labib Shahriar" />
-
-  <!-- Google Fonts: Inter, JetBrains Mono, Playfair Display (Exact Match) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            serif: ['Playfair Display', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    /* Base Dark Theme & Selection Styling */
-    :root {
-      color-scheme: dark;
-    }
-
-    body {
-      background-color: #0a0a0a;
-      color: #fafafa;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-    }
-
-    ::selection {
-      background-color: rgba(239, 68, 68, 0.3);
-      color: #fafafa;
-    }
-
-    /* Animated Subtle Starfield Background */
-    .star-field {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.25) 50%, transparent 100%),
-        radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 45% 32%, rgba(239, 68, 68, 0.35) 50%, transparent 100%),
-        radial-gradient(1px 1px at 64% 85%, rgba(255, 255, 255, 0.22) 50%, transparent 100%),
-        radial-gradient(1px 1px at 78% 22%, rgba(255, 255, 255, 0.28) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 88% 58%, rgba(249, 115, 22, 0.3) 50%, transparent 100%),
-        radial-gradient(1px 1px at 18% 88%, rgba(255, 255, 255, 0.18) 50%, transparent 100%),
-        radial-gradient(1px 1px at 54% 12%, rgba(255, 255, 255, 0.24) 50%, transparent 100%),
-        radial-gradient(1px 1px at 92% 14%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
-        radial-gradient(1px 1px at 36% 52%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
-      background-size: 550px 550px;
-      animation: starDrift 90s linear infinite;
-    }
-
-    @keyframes starDrift {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-20px); }
-      100% { transform: translateY(0px); }
-    }
-
-    /* Warm Bottom Glow in Hero Section */
-    .hero-warm-glow {
-      background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(239, 68, 68, 0.15), transparent);
-    }
-
-    /* Glassmorphism Cards (1-to-1 Replica) */
-    .glass {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-hover:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(239, 68, 68, 0.3);
-    }
-
-    /* Experience Timeline Line & Dot Glow */
-    .timeline-line {
-      background: linear-gradient(to bottom, rgba(239, 68, 68, 0.6), rgba(239, 68, 68, 0.1));
-    }
-
-    .timeline-dot {
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
-    }
-
-    /* Hero Scroll Indicator Bounce */
-    @keyframes floatDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    .scroll-indicator {
-      animation: floatDown 2s ease-in-out infinite;
-    }
-
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0a0a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #ef4444;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labib Shahriar — Developer, UI/UX Designer, Entrepreneur</title>
+    <meta name="description" content="Portfolio of Labib Shahriar - Developer, UI/UX Designer, and Entrepreneur from Bangladesh.">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="font-sans antialiased bg-[#0a0a0a] text-[#fafafa]">
-
-  <!-- Subtle Starfield Background -->
-  <div class="star-field" aria-hidden="true"></div>
-
-  <!-- Subtle Cursor Ambient Glow (Desktop) -->
-  <div id="cursor-glow" class="pointer-events-none fixed w-[420px] h-[420px] rounded-full opacity-0 md:opacity-100 transition-opacity duration-300 z-[1]" style="background: radial-gradient(circle, rgba(239, 68, 68, 0.06) 0%, transparent 70%); transform: translate(-50%, -50%);"></div>
-
-  <!-- Floating Glassmorphic Navbar -->
-  <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[850px]">
-    <div class="rounded-2xl bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 px-4 py-3 md:px-6 shadow-2xl shadow-black/50">
-      <div class="flex items-center justify-between">
-        <!-- Brand Logo -->
-        <a class="text-lg font-extrabold text-white tracking-tight" href="#hero">
-          Labib<span class="text-red-500">.</span>
-        </a>
-
-        <!-- Desktop Nav Links (Home, About, Projects, Skills, Experience, Certificates, Contact) -->
-        <div id="desktop-nav" class="hidden md:flex items-center gap-1">
-          <a data-nav="hero" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-white" href="#hero">
-            <span class="nav-pill absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Home</span>
-          </a>
-          <a data-nav="about" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#about">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">About</span>
-          </a>
-          <a data-nav="projects" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#projects">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Projects</span>
-          </a>
-          <a data-nav="skills" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#skills">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Skills</span>
-          </a>
-          <a data-nav="experience" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#experience">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Experience</span>
-          </a>
-          <a data-nav="certificates" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#certificates">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Certificates</span>
-          </a>
-          <a data-nav="contact" class="nav-link relative px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#contact">
-            <span class="nav-pill hidden absolute inset-0 rounded-xl bg-red-500/15 border border-red-500/30 transition-all duration-300"></span>
-            <span class="relative z-10">Contact</span>
-          </a>
+    
+    <!-- Welcome Popup Modal -->
+    <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md">
+        <div class="relative w-[90%] max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 text-center shadow-2xl">
+            <h3 class="text-xl font-bold text-white mb-4">Welcome to my Portfolio!</h3>
+            <div class="relative w-full h-64 rounded-xl overflow-hidden mb-4 bg-zinc-950 flex items-center justify-center">
+                <img id="popup-img" src="https://i.imgur.com/r6CbxCD.jpeg" alt="Popup Image" class="w-full h-full object-cover transition-opacity duration-500">
+            </div>
+            <a href="https://doomsday.labib.fun" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-red-500 text-white font-medium shadow-lg shadow-red-500/25 hover:bg-red-600 transition-all">
+                Join the Countdown <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button id="close-modal" class="absolute top-4 right-4 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-1.5 rounded-lg text-zinc-400 hover:text-red-400 transition-colors" aria-label="Toggle menu">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
-
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-zinc-800 flex flex-col gap-1">
-        <a href="#hero" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-white bg-red-500/15 border border-red-500/30">Home</a>
-        <a href="#about" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">About</a>
-        <a href="#projects" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">Projects</a>
-        <a href="#skills" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">Skills</a>
-        <a href="#experience" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">Experience</a>
-        <a href="#certificates" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">Certificates</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2 text-sm font-medium rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">Contact</a>
-      </div>
     </div>
-  </nav>
 
-  <!-- Main Content -->
-  <main class="relative z-10 pt-16">
+    <!-- Starry background effect -->
+    <div class="star-field" aria-hidden="true"></div>
 
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section id="hero" class="relative flex min-h-screen items-center justify-center px-4 md:px-6 overflow-hidden">
-      <!-- Ambient Radial Glows -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div class="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px] pointer-events-none" style="background: radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, rgba(249, 115, 22, 0.3) 40%, transparent 70%); left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
-        <div class="absolute w-[300px] h-[300px] rounded-full opacity-15 blur-[80px] pointer-events-none" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.5) 0%, rgba(239, 68, 68, 0.2) 50%, transparent 70%); left: 60%; top: 40%; transform: translate(-50%, -50%);"></div>
-      </div>
-
-      <!-- Bottom Warm Glow -->
-      <div class="absolute inset-x-0 bottom-0 h-[40vh] hero-warm-glow pointer-events-none z-[1]"></div>
-
-      <!-- Hero Content -->
-      <div class="relative z-10 mx-auto max-w-4xl text-center">
-        <p class="text-lg text-[#a1a1aa]">Hey, I'm</p>
-        <h1 class="mt-2 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#fafafa] leading-[1.1]" style="text-shadow: rgba(239, 68, 68, 0.2) 0px 0px 60px;">
-          LABIB SHAHRIAR
-        </h1>
-
-        <div class="mt-4 flex justify-center">
-          <span class="inline-flex items-center bg-red-500 text-white px-4 py-1.5 rounded-full text-sm font-medium shadow-lg shadow-red-500/20">
-            Developer, UI/UX Designer, Entrepreneur
-          </span>
-        </div>
-
-        <p class="mt-6 text-xl sm:text-2xl text-[#a1a1aa] leading-relaxed">
-          I build and craft digital experiences <br class="hidden sm:block" />
-          that deliver
-          <span class="font-serif italic" style="background: linear-gradient(135deg, rgb(239, 68, 68), rgb(249, 115, 22)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
-            real impact
-          </span>
-        </p>
-
-        <!-- Action Buttons -->
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-500 text-white text-sm font-medium shadow-lg shadow-red-500/25 transition-all duration-300 hover:bg-red-600 hover:shadow-red-500/40">
-            Let's Connect
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-
-          <button id="copy-discord-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[#a1a1aa] text-sm hover:text-[#fafafa] active:scale-95 transition-all cursor-pointer">
-            <span id="copy-text">Discord: labibiscool</span>
-            <i id="copy-icon" data-lucide="copy" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Scroll Down Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <a href="#about" aria-label="Scroll down" class="group p-2 block">
-          <i data-lucide="arrow-down" class="w-5 h-5 text-[#a1a1aa]/40 scroll-indicator group-hover:text-red-400 transition-colors"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- ==================== 2. ABOUT ME SECTION ==================== -->
-    <section id="about" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-4xl">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            About Me<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">Get to know me better</p>
-        </div>
-
-        <div class="grid gap-10 md:grid-cols-2 items-center">
-          <!-- Left: Interactive 4-Slide Profile Showcase Card -->
-          <!-- TIP: Replace the inner slide HTML with <img src="your-photo.jpg" class="w-full h-full object-cover rounded-2xl" /> whenever you're ready! -->
-          <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden group">
-            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-red-500/20 to-orange-500/20 blur-xl opacity-50 z-0"></div>
-
-            <div id="profile-carousel" class="relative z-10 w-full h-full">
-              <!-- Slide 1 -->
-              <div class="carousel-slide absolute inset-0 transition-all duration-500 opacity-100 scale-100 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-zinc-900 via-[#0f0f0f] to-zinc-950">
-                <div class="w-24 h-24 rounded-2xl bg-red-500/10 border border-red-500/25 flex items-center justify-center mb-5 shadow-[0_0_30px_rgba(239,68,68,0.15)]">
-                  <span class="text-4xl font-extrabold text-white">L<span class="text-red-500">.</span></span>
+    <!-- Navigation Bar -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[850px]">
+        <div class="rounded-2xl bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 px-4 py-3 md:px-6">
+            <div class="flex items-center justify-between">
+                <a class="text-lg font-extrabold text-white" href="#hero">Labib<span class="text-red-500">.</span></a>
+                <div class="hidden md:flex items-center gap-1">
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#hero">Home</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#about">About</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#projects">Projects</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#skills">Skills</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#experience">Experience</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-zinc-400 hover:text-zinc-200" href="#certificates">Certificates</a>
+                    <a class="px-3 py-1.5 text-sm font-medium rounded-xl transition-colors text-white bg-red-500/15 border border-red-500/30" href="#contact">Contact</a>
                 </div>
-                <p class="text-lg font-bold text-[#fafafa]">Labib Shahriar</p>
-                <p class="text-xs font-mono text-red-400 mt-1">Developer &amp; Digital Entrepreneur</p>
-                <p class="text-xs text-zinc-500 mt-4 max-w-[220px]">Based in Bangladesh • Building digital products &amp; web experiences</p>
-              </div>
-
-              <!-- Slide 2 -->
-              <div class="carousel-slide absolute inset-0 transition-all duration-500 opacity-0 scale-105 pointer-events-none flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-zinc-900 via-[#120b0b] to-zinc-950">
-                <div class="w-20 h-20 rounded-2xl bg-red-500/10 border border-red-500/25 flex items-center justify-center mb-5">
-                  <i data-lucide="code-2" class="w-9 h-9 text-red-400"></i>
-                </div>
-                <p class="text-lg font-bold text-[#fafafa]">Web &amp; UI/UX Craft</p>
-                <p class="text-xs text-[#a1a1aa] mt-2 max-w-[230px]">Designing clean interfaces and responsive web apps with HTML, CSS, JS &amp; Python.</p>
-              </div>
-
-              <!-- Slide 3 -->
-              <div class="carousel-slide absolute inset-0 transition-all duration-500 opacity-0 scale-105 pointer-events-none flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-zinc-900 via-[#120d09] to-zinc-950">
-                <div class="w-20 h-20 rounded-2xl bg-orange-500/10 border border-orange-500/25 flex items-center justify-center mb-5">
-                  <i data-lucide="rocket" class="w-9 h-9 text-orange-400"></i>
-                </div>
-                <p class="text-lg font-bold text-[#fafafa]">Digital Ventures</p>
-                <p class="text-xs text-[#a1a1aa] mt-2 max-w-[230px]">Founder &amp; Manager across e-commerce platforms, exchange services &amp; Discord communities.</p>
-              </div>
-
-              <!-- Slide 4 -->
-              <div class="carousel-slide absolute inset-0 transition-all duration-500 opacity-0 scale-105 pointer-events-none flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-zinc-900 via-[#0f0f0f] to-zinc-950">
-                <div class="w-20 h-20 rounded-2xl bg-red-500/10 border border-red-500/25 flex items-center justify-center mb-5">
-                  <i data-lucide="gamepad-2" class="w-9 h-9 text-red-400"></i>
-                </div>
-                <p class="text-lg font-bold text-[#fafafa]">Gamer &amp; Tech Explorer</p>
-                <p class="text-xs text-[#a1a1aa] mt-2 max-w-[230px]">Clash of Clans &amp; Minecraft enthusiast constantly exploring new technologies.</p>
-              </div>
-
-              <!-- Carousel Dot Indicators (Exact Replica) -->
-              <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-                <button type="button" data-slide="0" class="carousel-dot h-2 rounded-full transition-all duration-300 bg-white w-6" aria-label="Go to slide 1"></button>
-                <button type="button" data-slide="1" class="carousel-dot h-2 rounded-full transition-all duration-300 bg-white/40 hover:bg-white/60 w-2" aria-label="Go to slide 2"></button>
-                <button type="button" data-slide="2" class="carousel-dot h-2 rounded-full transition-all duration-300 bg-white/40 hover:bg-white/60 w-2" aria-label="Go to slide 3"></button>
-                <button type="button" data-slide="3" class="carousel-dot h-2 rounded-full transition-all duration-300 bg-white/40 hover:bg-white/60 w-2" aria-label="Go to slide 4"></button>
-              </div>
             </div>
-          </div>
+        </div>
+    </nav>
 
-          <!-- Right: Exact Bio & 2x2 Stats Grid -->
-          <div>
-            <p class="text-[#a1a1aa] leading-relaxed text-base">
-              Hello, I’m Labib Shahriar, a student and digital entrepreneur from Bangladesh with a passion for tech and innovation. Over the past few years, I’ve built online stores, developed websites, and managed Discord communities. I love gaming and learning new skills. My long-term goal is to launch a successful tech company that creates meaningful digital products.
-            </p>
-
-            <div class="mt-8 grid grid-cols-2 gap-4">
-              <div class="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]">
-                <p class="text-2xl font-bold text-[#fafafa]">2+</p>
-                <p class="text-sm text-[#a1a1aa]/60 mt-1">Years Experience</p>
-              </div>
-
-              <div class="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]">
-                <p class="text-2xl font-bold text-[#fafafa]">5+</p>
-                <p class="text-sm text-[#a1a1aa]/60 mt-1">Projects Built</p>
-              </div>
-
-              <div class="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]">
-                <p class="text-2xl font-bold text-[#fafafa]">3</p>
-                <p class="text-sm text-[#a1a1aa]/60 mt-1">Ventures Led</p>
-              </div>
-
-              <a href="#projects" class="glass rounded-lg p-4 text-center transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)] group/card flex flex-col items-center justify-center">
-                <i data-lucide="wrench" class="w-6 h-6 text-red-400 group-hover/card:rotate-12 transition-transform duration-300"></i>
-                <p class="text-sm text-[#a1a1aa]/60 mt-2">Building Digital Products</p>
-              </a>
+    <!-- Main Content -->
+    <main class="relative z-10 pt-16">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="relative flex min-h-screen items-center justify-center px-4 md:px-6 overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+                <div class="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px] pointer-events-none" style="background: radial-gradient(circle, rgba(239, 68, 68, 0.4) 0%, rgba(249, 115, 22, 0.3) 40%, transparent 70%); left: 50%; top: 50%; transform: translateX(-50%) translateY(-50%);"></div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. PROJECTS SECTION ==================== -->
-    <section id="projects" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-6xl">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            Projects<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">A selection of my recent work</p>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-          <!-- Featured Project (md:col-span-2) — E-Commerce Web (Fluxcord Store) -->
-          <div class="md:col-span-2">
-            <div class="group rounded-xl glass p-6 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] h-full flex flex-col justify-between">
-              <div>
-                <div class="mb-4">
-                  <div class="flex flex-wrap items-center gap-3">
-                    <h3 class="text-xl font-semibold transition-colors text-[#fafafa] group-hover:text-red-400">
-                      E-Commerce Web (Fluxcord)
-                    </h3>
-                    <span class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-[11px] font-mono text-red-400">
-                      Domain For Sale: $0.60 (8 Mos Left)
-                    </span>
-                  </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    A digital e-commerce storefront designed for selling OTT subscriptions and digital memberships. The domain <span class="text-zinc-200 font-mono">fluxcord.store</span> is currently listed for sale at just <span class="text-red-400 font-semibold">$0.60</span> with 8 months remaining before expiration.
-                  </p>
+            <div class="relative z-10 mx-auto max-w-4xl text-center">
+                <div class="mb-6 flex justify-center">
+                    <img src="assets/avatar.png" alt="Labib Shahriar" class="w-32 h-32 rounded-full object-cover border-2 border-red-500/50 shadow-xl shadow-red-500/10">
                 </div>
+                <p class="text-lg text-[#a1a1aa]">Hey, I'm</p>
+                <h1 class="mt-2 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#fafafa] leading-[1.1]">LABIB SHAHRIAR</h1>
+                <div class="mt-4 flex flex-wrap justify-center gap-2">
+                    <span class="inline-flex items-center bg-red-500 text-white px-4 py-1.5 rounded-full text-sm font-medium">Developer</span>
+                    <span class="inline-flex items-center bg-zinc-800 border border-zinc-700 text-zinc-300 px-4 py-1.5 rounded-full text-sm font-medium">UI/UX Designer</span>
+                    <span class="inline-flex items-center bg-zinc-800 border border-zinc-700 text-zinc-300 px-4 py-1.5 rounded-full text-sm font-medium">Entrepreneur</span>
+                </div>
+                <p class="mt-6 text-xl sm:text-2xl text-[#a1a1aa] leading-relaxed">I build digital experiences & communities <br class="hidden sm:block">with <span class="font-serif italic text-red-500">real impact</span></p>
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-500 text-white text-sm font-medium shadow-lg shadow-red-500/25 transition-all hover:bg-red-600">Let's Connect <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
 
-                <!-- 4 Highlight Feature Mini-Cards -->
-                <div class="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-500/10">
-                      <i data-lucide="shopping-bag" class="w-4 h-4 text-red-400"></i>
+        <!-- About Section -->
+        <section id="about" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">About Me<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">Get to know me better</p>
+                </div>
+                <div class="grid gap-10 md:grid-cols-2 items-center">
+                    <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex items-center justify-center p-4">
+                        <img src="assets/avatar.png" alt="Labib Avatar" class="rounded-2xl object-cover w-full h-full">
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-[#fafafa]">Digital Storefront</p>
-                      <p class="mt-0.5 text-xs leading-relaxed text-[#a1a1aa]">Clean catalog built for OTT &amp; digital subscriptions</p>
+                        <p class="text-[#a1a1aa] leading-relaxed text-base">Hello, I’m Labib Shahriar, a student and digital entrepreneur from Bangladesh with a passion for tech and innovation. Over the past few years, I’ve built online stores, developed websites, and managed Discord communities. I love gaming and learning new skills. My long-term goal is to launch a successful tech company that creates meaningful digital products.</p>
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-4 text-center">
+                                <p class="text-2xl font-bold text-[#fafafa]">2+</p>
+                                <p class="text-sm text-[#a1a1aa] mt-1">Years Experience</p>
+                            </div>
+                            <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-4 text-center">
+                                <p class="text-2xl font-bold text-[#fafafa]">3+</p>
+                                <p class="text-sm text-[#a1a1aa] mt-1">Ventures & Projects</p>
+                            </div>
+                        </div>
                     </div>
-                  </div>
+                </div>
+            </div>
+        </section>
 
-                  <div class="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-500/10">
-                      <i data-lucide="zap" class="w-4 h-4 text-red-400"></i>
+        <!-- Projects Section -->
+        <section id="projects" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">Projects<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">A selection of my recent work and stores</p>
+                </div>
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    
+                    <!-- Fluxcord Store (Featured) -->
+                    <div class="md:col-span-2 rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-semibold text-white">Fluxcord Store</h3>
+                                <span class="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-mono text-red-400">Domain on Sale: $0.60 (8 mos left)</span>
+                            </div>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Digital e-commerce website where all digital items and subscriptions used to be sold. Domain is currently up for sale!</p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">E-commerce</span>
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">Digital Goods</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://www.fluxcord.store/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium">Live Store <i class="fa-solid fa-external-link text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Weather Tracker -->
+                    <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Weather Tracker</h3>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Interactive web app to track live weather updates efficiently.</p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">JavaScript</span>
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">API</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://what-about-the-weather.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium">Live Demo <i class="fa-solid fa-external-link text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Student Portfolio -->
+                    <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Student Portfolio</h3>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">A clean and simple personal portfolio design.</p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">HTML/CSS</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://l4bibshahriar.github.io/Portfoliov1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium">Live Demo <i class="fa-solid fa-external-link text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Embed Builder -->
+                    <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Embed Builder</h3>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Tool to easily create and send rich embeds to Discord channels.</p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">Discord API</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://l4bibshahriar.github.io/Embed-Flow/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium">Live Demo <i class="fa-solid fa-external-link text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Gold Pass Shop -->
+                    <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Gold Pass Shop</h3>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Gaming item and pass purchasing platform.</p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-mono text-zinc-300">Web App</span>
+                        </div>
+                        <div class="mt-6">
+                            <a href="https://goldpass-6szg27ipc-shahriarl4bib-2361s-projects.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 font-medium">Live Demo <i class="fa-solid fa-external-link text-xs"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">Skills &amp; Expertise<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">Technologies, tools and hobbies I work with</p>
+                </div>
+                <div class="space-y-10">
+                    <div>
+                        <h3 class="mb-4 text-lg font-semibold text-zinc-200">Languages</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200"><i class="fa-solid fa-code text-red-500"><span>HTML</span></i></div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200"><i class="fa-solid fa-code text-red-500"><span>CSS</span></i></div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200"><i class="fa-solid fa-code text-red-500"><span>Python</span></i></div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200"><i class="fa-solid fa-code text-red-500"><span>Java</span></i></div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200"><i class="fa-solid fa-code text-red-500"><span>JavaScript</span></i></div>
+                        </div>
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-[#fafafa]">Fast User Experience</p>
-                      <p class="mt-0.5 text-xs leading-relaxed text-[#a1a1aa]">Lightweight layout optimized for instant browsing</p>
-                    </div>
-                  </div>
-
-                  <div class="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-500/10">
-                      <i data-lucide="layout" class="w-4 h-4 text-red-400"></i>
+                        <h3 class="mb-4 text-lg font-semibold text-zinc-200">Tools &amp; Platforms</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">GitHub</div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">Vercel</div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">Cloudflare Pages</div>
+                        </div>
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-[#fafafa]">Responsive UI</p>
-                      <p class="mt-0.5 text-xs leading-relaxed text-[#a1a1aa]">Tailored seamlessly for mobile and desktop shoppers</p>
-                    </div>
-                  </div>
-
-                  <div class="flex items-start gap-3 rounded-lg bg-white/[0.03] border border-white/[0.06] p-3">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-500/10">
-                      <i data-lucide="tag" class="w-4 h-4 text-red-400"></i>
+                        <h3 class="mb-4 text-lg font-semibold text-zinc-200">Database</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">Supabase</div>
+                        </div>
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-[#fafafa]">Domain Available ($0.60)</p>
-                      <p class="mt-0.5 text-xs leading-relaxed text-[#a1a1aa]">8 months remaining validity — ready for transfer</p>
+                        <h3 class="mb-4 text-lg font-semibold text-zinc-200">Gaming Interests</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">Clash of Clans</div>
+                            <div class="flex items-center gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-zinc-200">Minecraft</div>
+                        </div>
                     </div>
-                  </div>
                 </div>
-              </div>
-
-              <div>
-                <div class="mb-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">HTML</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">CSS</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">JavaScript</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">E-Commerce</span>
-                </div>
-
-                <div class="flex flex-wrap gap-4">
-                  <a href="https://www.fluxcord.store/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Live Demo
-                  </a>
-                  <a href="#contact" class="flex items-center gap-1.5 text-sm text-red-400 hover:text-red-300 transition-colors">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    Buy Domain ($0.60)
-                  </a>
-                </div>
-              </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Project 2: Gold Pass Shop -->
-          <div>
-            <div class="group rounded-xl glass p-6 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] h-full flex flex-col justify-between">
-              <div>
-                <div class="mb-4">
-                  <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold transition-colors text-[#fafafa] group-hover:text-red-400">
-                      Gold Pass Shop
-                    </h3>
-                  </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    A dedicated gaming shop web application built for browsing and purchasing Gold Passes with a sleek, gamer-friendly dark UI and smooth ordering flow.
-                  </p>
+        <!-- Experience Section -->
+        <section id="experience" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">Experience &amp; Ventures<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">My entrepreneurial and management journey</p>
                 </div>
-              </div>
+                <div class="relative space-y-8">
+                    <div class="absolute left-[7px] top-2 bottom-2 w-[2px] bg-zinc-800"></div>
+                    
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a]"></div>
+                        <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                <h3 class="text-lg font-semibold text-[#fafafa]">Founder</h3>
+                                <span class="text-sm text-zinc-400 font-mono">2025 - 2026</span>
+                            </div>
+                            <p class="text-sm font-medium text-red-400 mt-1">Easy Exchange</p>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Digital exchange platform handling bKash, Nagad, and Crypto exchanges at competitive rates with high profitability.</p>
+                        </div>
+                    </div>
 
-              <div>
-                <div class="mb-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">HTML</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">CSS</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">JavaScript</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">Vercel</span>
-                </div>
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a]"></div>
+                        <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                <h3 class="text-lg font-semibold text-[#fafafa]">Manager</h3>
+                                <span class="text-sm text-zinc-400 font-mono">2024 - 2025</span>
+                            </div>
+                            <p class="text-sm font-medium text-red-400 mt-1">Fluxcord</p>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Digital e-commerce website management where all types of items and subscriptions were sold.</p>
+                        </div>
+                    </div>
 
-                <div class="flex flex-wrap gap-4">
-                  <a href="https://goldpass-6szg27ipc-shahriarl4bib-2361s-projects.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Live Demo
-                  </a>
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a]"></div>
+                        <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                <h3 class="text-lg font-semibold text-[#fafafa]">Founder</h3>
+                                <span class="text-sm text-zinc-400 font-mono">2025 - 2025</span>
+                            </div>
+                            <p class="text-sm font-medium text-red-400 mt-1">EmporiumX</p>
+                            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">Online product selling website venture (currently closed).</p>
+                        </div>
+                    </div>
+
                 </div>
-              </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Project 3: Embed Builder -->
-          <div>
-            <div class="group rounded-xl glass p-6 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] h-full flex flex-col justify-between">
-              <div>
-                <div class="mb-4">
-                  <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold transition-colors text-[#fafafa] group-hover:text-red-400">
-                      Embed Builder
-                    </h3>
-                  </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    An interactive Discord embed builder tool (Embed Flow) that allows server admins and community managers to design, preview, and send custom embeds directly to Discord.
-                  </p>
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">Certificates<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">Verified credentials and achievements</p>
                 </div>
-              </div>
-
-              <div>
-                <div class="mb-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">HTML</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">CSS</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">JavaScript</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">Discord Webhooks</span>
+                <div class="grid gap-6 md:grid-cols-3">
+                    <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-5 text-center">
+                        <div class="h-36 bg-zinc-950 rounded-lg mb-4 flex items-center justify-center border border-zinc-800">
+                            <span class="text-xs text-zinc-500">Certificate Preview 1</span>
+                        </div>
+                        <h3 class="font-semibold text-white">Full Stack Development</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Issued: 2025</p>
+                    </div>
+                    <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-5 text-center">
+                        <div class="h-36 bg-zinc-950 rounded-lg mb-4 flex items-center justify-center border border-zinc-800">
+                            <span class="text-xs text-zinc-500">Certificate Preview 2</span>
+                        </div>
+                        <h3 class="font-semibold text-white">UI/UX Fundamentals</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Issued: 2025</p>
+                    </div>
+                    <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-5 text-center">
+                        <div class="h-36 bg-zinc-950 rounded-lg mb-4 flex items-center justify-center border border-zinc-800">
+                            <span class="text-xs text-zinc-500">Certificate Preview 3</span>
+                        </div>
+                        <h3 class="font-semibold text-white">Python Programming</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Issued: 2024</p>
+                    </div>
                 </div>
-
-                <div class="flex flex-wrap gap-4">
-                  <a href="https://l4bibshahriar.github.io/Embed-Flow/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Live Demo
-                  </a>
-                </div>
-              </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Project 4: Weather Tracker -->
-          <div>
-            <div class="group rounded-xl glass p-6 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] h-full flex flex-col justify-between">
-              <div>
-                <div class="mb-4">
-                  <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold transition-colors text-[#fafafa] group-hover:text-red-400">
-                      Weather Tracker
-                    </h3>
-                  </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    A real-time weather tracking application that tracks live temperature, humidity, and forecast conditions for any city with a fast, minimal interface.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <div class="mb-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">JavaScript</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">HTML</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">CSS</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">Vercel</span>
+        <!-- Contact Section matching your reference UI design with Red theme -->
+        <section id="contact" class="py-[60px] md:py-[120px] px-4 md:px-6">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-16 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">Get in Touch<span class="text-red-500">.</span></h2>
+                    <p class="mt-3 text-lg text-[#a1a1aa]">Have a project in mind or want to chat?</p>
                 </div>
 
-                <div class="flex flex-wrap gap-4">
-                  <a href="https://what-about-the-weather.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Live Demo
-                  </a>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Left Box -->
+                    <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Reach me directly</h3>
+                            <p class="text-sm text-zinc-400 mb-6">Prefer a direct conversation? Connect with me on Discord, Facebook, Instagram, or X.</p>
+                            
+                            <div class="space-y-3">
+                                <a href="https://discord.com/users/1165287223722250260" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 w-full p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm font-medium hover:border-red-500/50 transition-all">
+                                    <i class="fa-brands fa-discord text-red-500 text-lg w-5"></i> Message on Discord (astrozex)
+                                </a>
+                                <a href="https://www.facebook.com/labibiscool" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 w-full p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm font-medium hover:border-red-500/50 transition-all">
+                                    <i class="fa-brands fa-facebook text-red-500 text-lg w-5"></i> Message on Facebook
+                                </a>
+                                <a href="https://www.instagram.com/labibiscool/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 w-full p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm font-medium hover:border-red-500/50 transition-all">
+                                    <i class="fa-brands fa-instagram text-red-500 text-lg w-5"></i> Message on Instagram
+                                </a>
+                                <a href="https://x.com/l4bibshahriar" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 w-full p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white text-sm font-medium hover:border-red-500/50 transition-all">
+                                    <i class="fa-brands fa-x-twitter text-red-500 text-lg w-5"></i> Message on X (Twitter)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Box -->
+                    <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Send a message</h3>
+                            <p class="text-sm text-zinc-400 mb-6">Fill this in and it'll land straight in my Discord webhook. You'll get a reply back at the email you provide.</p>
+                            
+                            <form id="webhook-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">NAME*</label>
+                                        <input type="text" id="sender-name" required placeholder="Your name here" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">MAIL*</label>
+                                        <input type="email" id="sender-email" required placeholder="Your mail here" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">MESSAGE*</label>
+                                    <textarea id="sender-message" required rows="4" placeholder="Write your message..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 resize-none"></textarea>
+                                </div>
+                                <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl bg-red-500 text-white font-medium hover:bg-red-600 transition-all shadow-lg shadow-red-500/20">Send message</button>
+                            </form>
+                            <p id="form-status" class="text-xs text-center text-zinc-400 mt-3"></p>
+                        </div>
+                        <p class="text-xs text-zinc-500 mt-4">*You will get replied in your mail.</p>
+                    </div>
                 </div>
-              </div>
+
             </div>
-          </div>
+        </section>
 
-          <!-- Project 5: Student Portfolio -->
-          <div>
-            <div class="group rounded-xl glass p-6 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] h-full flex flex-col justify-between">
-              <div>
-                <div class="mb-4">
-                  <div class="flex items-center gap-3">
-                    <h3 class="text-xl font-semibold transition-colors text-[#fafafa] group-hover:text-red-400">
-                      Student Portfolio
-                    </h3>
-                  </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
-                    A clean and simple student portfolio website showcasing my early web development journey, personal profile, and foundational front-end projects.
-                  </p>
-                </div>
-              </div>
+    </main>
 
-              <div>
-                <div class="mb-4 flex flex-wrap gap-2">
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">HTML</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">CSS</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">JavaScript</span>
-                  <span class="rounded-full border px-3 py-1 text-xs font-mono border-white/10 bg-white/5 text-[#a1a1aa]">GitHub Pages</span>
-                </div>
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 py-8 px-4 md:px-6 text-center text-sm text-zinc-500">
+        <p>© 2026 Labib Shahriar (astrozex). All rights reserved.</p>
+    </footer>
 
-                <div class="flex flex-wrap gap-4">
-                  <a href="https://l4bibshahriar.github.io/Portfoliov1/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-[#a1a1aa] hover:text-red-400 transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Live Demo
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. SKILLS & EXPERTISE SECTION ==================== -->
-    <section id="skills" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-4xl">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            Skills &amp; Expertise<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">
-            A collection of technologies, tools, and games I'm passionate about
-          </p>
-        </div>
-
-        <div class="space-y-10">
-          <!-- Category 1: Languages -->
-          <div>
-            <h3 class="mb-4 text-lg font-semibold text-zinc-200">Languages</h3>
-            <div class="flex flex-wrap gap-3">
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="HTML" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">HTML</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="CSS" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">CSS</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="Python" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">Python</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="Java" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">Java</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="JavaScript" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">JavaScript</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category 2: Tools & Platforms -->
-          <div>
-            <h3 class="mb-4 text-lg font-semibold text-zinc-200">Tools &amp; Platforms</h3>
-            <div class="flex flex-wrap gap-3">
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <svg class="w-[18px] h-[18px] text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span class="text-sm font-medium text-zinc-200">GitHub</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <svg class="w-[18px] h-[18px] text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 1L24 22H0L12 1Z"/>
-                </svg>
-                <span class="text-sm font-medium text-zinc-200">Vercel</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="Cloudflare Pages" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">Cloudflare Pages</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category 3: Database -->
-          <div>
-            <h3 class="mb-4 text-lg font-semibold text-zinc-200">Database</h3>
-            <div class="flex flex-wrap gap-3">
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <img alt="Supabase" width="18" height="18" class="shrink-0" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" />
-                <span class="text-sm font-medium text-zinc-200">Supabase</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category 4: Games -->
-          <div>
-            <h3 class="mb-4 text-lg font-semibold text-zinc-200">Games</h3>
-            <div class="flex flex-wrap gap-3">
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <svg class="w-[18px] h-[18px] text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
-                  <path d="M13 19l6-6" />
-                  <path d="M16 16l4 4" />
-                  <path d="M19 21l2-2" />
-                  <path d="M14.5 6.5 18 3h3v3l-3.5 3.5" />
-                  <path d="M5 14l4 4" />
-                  <path d="M7 17l-3 3" />
-                  <path d="M3 19l2 2" />
-                </svg>
-                <span class="text-sm font-medium text-zinc-200">Clash of Clans</span>
-              </div>
-
-              <div class="flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-2 transition-colors hover:bg-white/10 hover:border-white/20">
-                <svg class="w-[18px] h-[18px] text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 4v4h4V7H7zm6 0v4h4V7h-4zm-2 4v3H9v4h2v-2h2v2h2v-4h-2v-3h-2z"/>
-                </svg>
-                <span class="text-sm font-medium text-zinc-200">Minecraft</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. EXPERIENCE SECTION ==================== -->
-    <section id="experience" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-4xl">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            Experience<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">My entrepreneurial &amp; management journey</p>
-        </div>
-
-        <div class="relative space-y-8">
-          <!-- Vertical Red Gradient Timeline Line -->
-          <div class="absolute left-[7px] top-2 bottom-2 w-[2px] timeline-line"></div>
-
-          <!-- Experience 1: Easy Exchange -->
-          <div class="relative pl-10">
-            <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a] timeline-dot"></div>
-            <div class="glass glass-hover rounded-xl p-6 transition-all duration-300 hover:shadow-[0_0_30px_rgba(239,68,68,0.1)]">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <h3 class="text-lg font-semibold text-[#fafafa]">Founder</h3>
-                <span class="text-sm text-[#a1a1aa]/60 font-mono">2025 - 2026</span>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm font-medium text-red-400">Easy Exchange</span>
-                <span class="text-[#a1a1aa]/40">•</span>
-                <span class="text-sm text-[#a1a1aa]/60">Bangladesh</span>
-              </div>
-              <ul class="mt-4 space-y-2">
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Founded and operated a peer-to-peer currency exchange service supporting bKash, Nagad, and cryptocurrency transactions.
-                </li>
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Provided fast, reliable exchanges at competitive low rates, generating strong profitability and repeat client trust.
-                </li>
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Handled end-to-end order verification, liquidity management, and customer support.
-                </li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Crypto</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">bKash</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Nagad</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Digital Exchange</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Experience 2: EmporiumX -->
-          <div class="relative pl-10">
-            <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a] timeline-dot"></div>
-            <div class="glass glass-hover rounded-xl p-6 transition-all duration-300 hover:shadow-[0_0_30px_rgba(239,68,68,0.1)]">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <h3 class="text-lg font-semibold text-[#fafafa]">Founder</h3>
-                <span class="text-sm text-[#a1a1aa]/60 font-mono">2025</span>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-sm font-medium text-red-400">EmporiumX</span>
-                <span class="text-[#a1a1aa]/40">•</span>
-                <span class="text-sm text-[#a1a1aa]/60">Bangladesh</span>
-              </div>
-              <ul class="mt-4 space-y-2">
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Built and launched an online digital product selling web platform from the ground up.
-                </li>
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Oversaw web storefront design, product cataloging, and customer acquisition prior to platform suspension.
-                </li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">E-Commerce</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Web Development</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">UI/UX</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Experience 3: Fluxcord -->
-          <div class="relative pl-10">
-            <div class="absolute left-0 top-3 h-[16px] w-[16px] rounded-full border-2 border-red-500 bg-[#0a0a0a] timeline-dot"></div>
-            <div class="glass glass-hover rounded-xl p-6 transition-all duration-300 hover:shadow-[0_0_30px_rgba(239,68,68,0.1)]">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <h3 class="text-lg font-semibold text-[#fafafa]">Manager</h3>
-                <span class="text-sm text-[#a1a1aa]/60 font-mono">2024 - 2025</span>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <a href="https://www.fluxcord.store/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-red-400 hover:text-red-300 transition-colors inline-flex items-center gap-1">
-                  Fluxcord
-                  <i data-lucide="external-link" class="w-3 h-3"></i>
-                </a>
-                <span class="text-[#a1a1aa]/40">•</span>
-                <span class="text-sm text-[#a1a1aa]/60">Remote</span>
-              </div>
-              <ul class="mt-4 space-y-2">
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Managed daily operations for a digital e-commerce storefront selling OTT platforms and digital subscriptions.
-                </li>
-                <li class="text-sm text-[#a1a1aa] leading-relaxed flex gap-2">
-                  <span class="text-red-500/50 shrink-0">•</span>
-                  Led Discord community moderation, customer onboarding, and order fulfillment workflows.
-                </li>
-              </ul>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Management</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">OTT &amp; Subscriptions</span>
-                <span class="rounded-full bg-white/5 border border-white/10 px-2.5 py-0.5 text-xs text-[#a1a1aa] font-mono">Discord Community</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. CERTIFICATES SECTION (NEW) ==================== -->
-    <section id="certificates" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-6xl">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            Certificates<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">
-            Verified credentials &amp; achievements
-          </p>
-        </div>
-
-        <!-- 3 Demo Certificate Cards (Easy to swap image src later) -->
-        <div class="grid gap-6 md:grid-cols-3">
-
-          <!-- Certificate 1 -->
-          <div class="group rounded-xl glass p-5 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] flex flex-col justify-between">
-            <div>
-              <!-- Certificate Image Frame: Replace src with your scanned/printed certificate photo -->
-              <div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900 via-[#140c0c] to-zinc-950 mb-4 flex flex-col items-center justify-center p-4 text-center">
-                <div class="absolute inset-2 border border-dashed border-red-500/25 rounded pointer-events-none"></div>
-                <div class="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center mb-2">
-                  <i data-lucide="award" class="w-5 h-5 text-red-400"></i>
-                </div>
-                <p class="text-[10px] font-mono uppercase tracking-widest text-red-400">Certificate of Completion</p>
-                <p class="text-sm font-bold text-[#fafafa] mt-1">Frontend Web Development</p>
-                <p class="text-[11px] text-zinc-500 mt-1">Awarded to Labib Shahriar</p>
-                <!-- Uncomment below & add your image path when uploading your real certificate:
-                <img src="./certificates/cert1.jpg" alt="Frontend Web Development Certificate" class="absolute inset-0 w-full h-full object-cover" />
-                -->
-              </div>
-
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-lg font-semibold text-[#fafafa] group-hover:text-red-400 transition-colors">
-                  Frontend Web Development
-                </h3>
-                <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-mono text-[#a1a1aa]">2025</span>
-              </div>
-              <p class="mt-1.5 text-sm text-[#a1a1aa]">Demo Credential • HTML, CSS &amp; JavaScript</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">Demo Placeholder #01</span>
-              <button type="button" onclick="openCertModal('Frontend Web Development', 'Demo Credential • HTML, CSS & JavaScript', '2025')" class="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300 transition-colors cursor-pointer">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                Preview
-              </button>
-            </div>
-          </div>
-
-          <!-- Certificate 2 -->
-          <div class="group rounded-xl glass p-5 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] flex flex-col justify-between">
-            <div>
-              <!-- Certificate Image Frame -->
-              <div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900 via-[#140e0b] to-zinc-950 mb-4 flex flex-col items-center justify-center p-4 text-center">
-                <div class="absolute inset-2 border border-dashed border-orange-500/25 rounded pointer-events-none"></div>
-                <div class="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center mb-2">
-                  <i data-lucide="award" class="w-5 h-5 text-orange-400"></i>
-                </div>
-                <p class="text-[10px] font-mono uppercase tracking-widest text-orange-400">Certificate of Achievement</p>
-                <p class="text-sm font-bold text-[#fafafa] mt-1">UI/UX Design Essentials</p>
-                <p class="text-[11px] text-zinc-500 mt-1">Awarded to Labib Shahriar</p>
-                <!-- Uncomment below & add your image path when uploading your real certificate:
-                <img src="./certificates/cert2.jpg" alt="UI/UX Design Certificate" class="absolute inset-0 w-full h-full object-cover" />
-                -->
-              </div>
-
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-lg font-semibold text-[#fafafa] group-hover:text-red-400 transition-colors">
-                  UI/UX Design Essentials
-                </h3>
-                <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-mono text-[#a1a1aa]">2025</span>
-              </div>
-              <p class="mt-1.5 text-sm text-[#a1a1aa]">Demo Credential • Interface &amp; Product Design</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">Demo Placeholder #02</span>
-              <button type="button" onclick="openCertModal('UI/UX Design Essentials', 'Demo Credential • Interface & Product Design', '2025')" class="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300 transition-colors cursor-pointer">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                Preview
-              </button>
-            </div>
-          </div>
-
-          <!-- Certificate 3 -->
-          <div class="group rounded-xl glass p-5 transition-all duration-300 glass-hover hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(239,68,68,0.15)] flex flex-col justify-between">
-            <div>
-              <!-- Certificate Image Frame -->
-              <div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900 via-[#140c0c] to-zinc-950 mb-4 flex flex-col items-center justify-center p-4 text-center">
-                <div class="absolute inset-2 border border-dashed border-red-500/25 rounded pointer-events-none"></div>
-                <div class="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center mb-2">
-                  <i data-lucide="award" class="w-5 h-5 text-red-400"></i>
-                </div>
-                <p class="text-[10px] font-mono uppercase tracking-widest text-red-400">Certificate of Excellence</p>
-                <p class="text-sm font-bold text-[#fafafa] mt-1">Python &amp; Java Programming</p>
-                <p class="text-[11px] text-zinc-500 mt-1">Awarded to Labib Shahriar</p>
-                <!-- Uncomment below & add your image path when uploading your real certificate:
-                <img src="./certificates/cert3.jpg" alt="Python & Java Certificate" class="absolute inset-0 w-full h-full object-cover" />
-                -->
-              </div>
-
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-lg font-semibold text-[#fafafa] group-hover:text-red-400 transition-colors">
-                  Python &amp; Java Programming
-                </h3>
-                <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-mono text-[#a1a1aa]">2026</span>
-              </div>
-              <p class="mt-1.5 text-sm text-[#a1a1aa]">Demo Credential • Core Programming &amp; Logic</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-              <span class="text-xs font-mono text-zinc-500">Demo Placeholder #03</span>
-              <button type="button" onclick="openCertModal('Python & Java Programming', 'Demo Credential • Core Programming & Logic', '2026')" class="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300 transition-colors cursor-pointer">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                Preview
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. CONTACT SECTION ==================== -->
-    <section id="contact" class="reveal py-[60px] md:py-[120px] px-4 md:px-6">
-      <div class="mx-auto max-w-2xl text-center">
-        <div class="mb-16 text-center">
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-[#fafafa]">
-            Get in Touch<span class="text-red-500">.</span>
-          </h2>
-          <p class="mt-3 text-lg text-[#a1a1aa]">Have a project in mind or just want to say hello?</p>
-        </div>
-
-        <div class="flex flex-col items-center gap-4">
-          <!-- Discord Handle Row -->
-          <div class="flex items-center gap-2 text-[#a1a1aa]">
-            <i data-lucide="message-square" class="w-[18px] h-[18px] text-red-400/60"></i>
-            <a href="https://discord.com/users/1165287223722250260" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">
-              Discord: labibiscool
-            </a>
-          </div>
-
-          <!-- Location Row -->
-          <div class="flex items-center gap-2 text-[#a1a1aa]">
-            <i data-lucide="map-pin" class="w-[18px] h-[18px] text-red-400/60"></i>
-            <span>Bangladesh</span>
-          </div>
-
-          <!-- Social Media Pills -->
-          <div class="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4">
-            <a href="https://discord.com/users/1165287223722250260" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm glass rounded-lg text-[#a1a1aa] hover:text-red-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:border-red-500/30">
-              Discord
-            </a>
-            <a href="https://www.facebook.com/labibiscool" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm glass rounded-lg text-[#a1a1aa] hover:text-red-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:border-red-500/30">
-              Facebook
-            </a>
-            <a href="https://www.instagram.com/labibiscool/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm glass rounded-lg text-[#a1a1aa] hover:text-red-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:border-red-500/30">
-              Instagram
-            </a>
-            <a href="https://x.com/l4bibshahriar" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm glass rounded-lg text-[#a1a1aa] hover:text-red-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:border-red-500/30">
-              X (Twitter)
-            </a>
-          </div>
-
-          <!-- Primary Red CTA Button -->
-          <div class="mt-6">
-            <a href="https://discord.com/users/1165287223722250260" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg cursor-pointer bg-red-500 text-white hover:bg-red-600 shadow-lg shadow-red-500/20 hover:shadow-red-500/40 px-7 py-3 text-base">
-              <i data-lucide="send" class="w-[18px] h-[18px] mr-2"></i>
-              Connect on Discord
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="relative z-10 border-t border-white/5 py-8 px-4 md:px-6">
-    <div class="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-[#a1a1aa]/60">© 2026 Labib Shahriar. All rights reserved.</p>
-      <div class="flex items-center gap-6">
-        <a href="https://discord.com/users/1165287223722250260" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a1a1aa]/60 hover:text-red-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">Discord</a>
-        <a href="https://www.facebook.com/labibiscool" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a1a1aa]/60 hover:text-red-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">Facebook</a>
-        <a href="https://www.instagram.com/labibiscool/" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a1a1aa]/60 hover:text-red-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">Instagram</a>
-        <a href="https://x.com/l4bibshahriar" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a1a1aa]/60 hover:text-red-400 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">X</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== CERTIFICATE PREVIEW MODAL ==================== -->
-  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="relative w-full max-w-xl rounded-2xl bg-zinc-900 border border-white/10 p-6 md:p-8 shadow-2xl">
-      <button type="button" onclick="closeCertModal()" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close modal">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <div class="aspect-[16/10] w-full rounded-xl border border-dashed border-red-500/40 bg-gradient-to-br from-zinc-950 via-[#160b0b] to-zinc-900 flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-14 h-14 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center mb-3">
-          <i data-lucide="award" class="w-7 h-7 text-red-400"></i>
-        </div>
-        <span class="text-xs font-mono uppercase tracking-widest text-red-400">Official Certificate Preview</span>
-        <h3 id="modal-cert-title" class="text-2xl font-bold text-[#fafafa] mt-2">Certificate Title</h3>
-        <p class="text-sm text-[#a1a1aa] mt-2">This certifies that <span class="text-white font-semibold">Labib Shahriar</span> has successfully completed this credential.</p>
-        <div class="mt-4 flex items-center gap-3 text-xs font-mono text-zinc-400">
-          <span id="modal-cert-issuer">Issuer</span>
-          <span>•</span>
-          <span id="modal-cert-year">2025</span>
-        </div>
-      </div>
-
-      <p class="mt-4 text-xs text-center text-zinc-500">
-        Demo Certificate Placeholder — Replace the image source in the Certificates section after printing/scanning your certificate.
-      </p>
-    </div>
-  </div>
-
-  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    // 1. Subtle Cursor Glow Follower
-    const cursorGlow = document.getElementById('cursor-glow');
-    window.addEventListener('mousemove', (e) => {
-      if (cursorGlow) {
-        cursorGlow.style.left = `${e.clientX}px`;
-        cursorGlow.style.top = `${e.clientY}px`;
-      }
-    });
-
-    // 2. Mobile Navigation Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    mobileNavLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
-
-    // 3. Active Section Scroll-Spy for Floating Navbar Pill
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    function updateActiveNav() {
-      const scrollY = window.scrollY + 220;
-      let currentSectionId = 'hero';
-
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        if (scrollY >= top && scrollY < top + height) {
-          currentSectionId = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach((link) => {
-        const pill = link.querySelector('.nav-pill');
-        if (link.dataset.nav === currentSectionId) {
-          link.classList.remove('text-zinc-400', 'hover:text-zinc-200');
-          link.classList.add('text-white');
-          if (pill) pill.classList.remove('hidden');
-        } else {
-          link.classList.remove('text-white');
-          link.classList.add('text-zinc-400', 'hover:text-zinc-200');
-          if (pill) pill.classList.add('hidden');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', updateActiveNav);
-    updateActiveNav();
-
-    // 4. Copy Discord Username to Clipboard (iFrame-safe fallback)
-    const copyBtn = document.getElementById('copy-discord-btn');
-    const copyText = document.getElementById('copy-text');
-
-    copyBtn.addEventListener('click', () => {
-      const textToCopy = 'labibiscool';
-      const tempInput = document.createElement('textarea');
-      tempInput.value = textToCopy;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        copyText.textContent = 'Copied: labibiscool';
-        copyBtn.classList.add('text-red-400');
-        setTimeout(() => {
-          copyText.textContent = 'Discord: labibiscool';
-          copyBtn.classList.remove('text-red-400');
-        }, 2000);
-      } catch (err) {
-        copyText.textContent = 'Discord: labibiscool';
-      }
-      document.body.removeChild(tempInput);
-    });
-
-    // 5. About Me 4-Slide Interactive Carousel
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.carousel-dot');
-    let currentSlide = 0;
-
-    function goToSlide(index) {
-      currentSlide = index;
-      slides.forEach((slide, i) => {
-        if (i === index) {
-          slide.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
-          slide.classList.add('opacity-100', 'scale-100');
-        } else {
-          slide.classList.remove('opacity-100', 'scale-100');
-          slide.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
-        }
-      });
-
-      dots.forEach((dot, i) => {
-        if (i === index) {
-          dot.classList.remove('bg-white/40', 'hover:bg-white/60', 'w-2');
-          dot.classList.add('bg-white', 'w-6');
-        } else {
-          dot.classList.remove('bg-white', 'w-6');
-          dot.classList.add('bg-white/40', 'hover:bg-white/60', 'w-2');
-        }
-      });
-    }
-
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        goToSlide(Number(dot.dataset.slide));
-      });
-    });
-
-    setInterval(() => {
-      goToSlide((currentSlide + 1) % slides.length);
-    }, 4500);
-
-    // 6. Scroll Reveal Observer
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
-
-    // 7. Certificate Lightbox Modal Controls
-    const certModal = document.getElementById('cert-modal');
-    const modalCertTitle = document.getElementById('modal-cert-title');
-    const modalCertIssuer = document.getElementById('modal-cert-issuer');
-    const modalCertYear = document.getElementById('modal-cert-year');
-
-    function openCertModal(title, issuer, year) {
-      modalCertTitle.textContent = title;
-      modalCertIssuer.textContent = issuer;
-      modalCertYear.textContent = year;
-      certModal.classList.remove('hidden');
-      certModal.classList.add('flex');
-    }
-
-    function closeCertModal() {
-      certModal.classList.add('hidden');
-      certModal.classList.remove('flex');
-    }
-
-    certModal.addEventListener('click', (e) => {
-      if (e.target === certModal) {
-        closeCertModal();
-      }
-    });
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>
