@@ -66,21 +66,21 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif
     const copyText = document.getElementById('copy-text');
 
     copyBtn.addEventListener('click', () => {
-      const textToCopy = 'labibiscool';
+      const textToCopy = 'astrozex';
       const tempInput = document.createElement('textarea');
       tempInput.value = textToCopy;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        copyText.textContent = 'Copied: labibiscool';
+        copyText.textContent = 'Copied: astrozex';
         copyBtn.classList.add('text-red-400');
         setTimeout(() => {
-          copyText.textContent = 'Discord: labibiscool';
+          copyText.textContent = 'Discord: astrozex';
           copyBtn.classList.remove('text-red-400');
         }, 2000);
       } catch (err) {
-        copyText.textContent = 'Discord: labibiscool';
+        copyText.textContent = 'Discord: astrozex';
       }
       document.body.removeChild(tempInput);
     });
@@ -176,11 +176,11 @@ if (contactForm) contactForm.addEventListener('submit', async (event) => {
   contactStatus.textContent = '';
   try {
     const response = await fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(values) });
-    if (!response.ok) throw new Error('Message could not be sent');
+    if (!response.ok) { const details = await response.json().catch(() => ({})); throw new Error(details.error || `Request failed (${response.status})`); }
     contactStatus.textContent = 'Message sent successfully. Thank you!';
     contactForm.reset();
   } catch (error) {
-    contactStatus.textContent = 'Could not send your message right now. Please contact me on Discord.';
+    contactStatus.textContent = `Could not send your message (${error.message || 'server error'}). Please contact me on Discord.`;
   } finally {
     contactSubmit.disabled = false;
     contactSubmit.textContent = 'Send message';
